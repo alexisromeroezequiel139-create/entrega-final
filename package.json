@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "name": "entrega-1-carrito",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/app.js",
+  "type": "module",
+"scripts": {
+  "start": "node src/app.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

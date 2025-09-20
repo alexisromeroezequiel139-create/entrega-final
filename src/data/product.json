@@ -1,0 +1,40 @@
+[
+    {
+    "id": 1,
+    "title": "Celular Smartphone",
+    "description": "Un teléfono móvil de última generación con cámara de alta resolución.",
+    "code": "SM-001",
+    "price": 899.99,
+    "status": true,
+    "stock": 15,
+    "category": "Electrónicos",
+    "thumbnails": [
+    "ruta/imagen1.jpg",
+    "ruta/imagen2.jpg"
+    ]
+    },
+    {
+    "id": 2,
+    "title": "Auriculares Inalámbricos",
+    "description": "Auriculares con cancelación de ruido y batería de larga duración.",
+    "code": "AU-002",
+    "price": 129.50,
+    "status": true,
+    "stock": 30,
+    "category": "Audio",
+    "thumbnails": []
+    },
+    {
+    "id": 3,
+    "title": "Teclado Mecánico",
+    "description": "Teclado para gamers con retroiluminación RGB.",
+    "code": "TC-003",
+    "price": 75.00,
+    "status": false,
+    "stock": 0,
+    "category": "Computación",
+    "thumbnails": [
+    "ruta/teclado.png"
+    ]
+    }
+]
