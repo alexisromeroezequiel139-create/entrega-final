@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import ProductManager from '../managers /ProductManager.js';
+import ProductManager from '../managers/ProductManager.js';
 
 const router = Router();
 const productManager = new ProductManager();
@@ -37,6 +37,11 @@ router.post('/', async (req, res) => {
     const addedProduct = await productManager.addProduct(newProduct);
     if (addedProduct) {
         res.status(201).json(addedProduct);
+        const io = req.app.get('io');
+        if (io) {
+            const products = await productManager.getProducts();
+            io.emit('updateProducts', products);
+        }
     } else {
         res.status(500).json({ error: 'Error al agregar el producto.' });
     }
@@ -62,6 +67,11 @@ router.delete('/:pid', async (req, res) => {
     
     if (success) {
         res.status(204).send();
+        const io = req.app.get('io');
+        if (io) {
+            const products = await productManager.getProducts();
+            io.emit('updateProducts', products);
+        }
     } else {
         res.status(404).json({ error: 'Producto no encontrado.' });
     }
