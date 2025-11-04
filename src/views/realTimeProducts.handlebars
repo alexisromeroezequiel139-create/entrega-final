@@ -1,0 +1,60 @@
+<div class="row">
+    <div class="col-md-4">
+        <h2>Agregar Producto</h2>
+        <form id="addProductForm">
+            <div class="mb-3">
+                <label for="title" class="form-label">Título</label>
+                <input type="text" class="form-control" id="title" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Descripción</label>
+                <textarea class="form-control" id="description" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="code" class="form-label">Código</label>
+                <input type="text" class="form-control" id="code" required>
+            </div>
+            <div class="mb-3">
+                <label for="price" class="form-label">Precio</label>
+                <input type="number" class="form-control" id="price" step="0.01" required>
+            </div>
+            <div class="mb-3">
+                <label for="stock" class="form-label">Stock</label>
+                <input type="number" class="form-control" id="stock" required>
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Categoría</label>
+                <input type="text" class="form-control" id="category" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar Producto</button>
+        </form>
+    </div>
+
+    <div class="col-md-8">
+        <h2>Productos en Tiempo Real</h2>
+        <div id="productsList" class="row">
+            {{#each products}}
+                <div class="col-md-6 mb-3" data-product-id="{{this.id}}">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{this.title}}</h5>
+                            <p class="card-text">{{this.description}}</p>
+                            <p class="card-text"><strong>Código:</strong> {{this.code}}</p>
+                            <p class="card-text"><strong>Precio:</strong> ${{this.price}}</p>
+                            <p class="card-text"><strong>Stock:</strong> {{this.stock}}</p>
+                            <p class="card-text"><strong>Categoría:</strong> {{this.category}}</p>
+                            {{#if this.status}}
+                                <span class="badge bg-success">Activo</span>
+                            {{else}}
+                                <span class="badge bg-danger">Inactivo</span>
+                            {{/if}}
+                            <button class="btn btn-danger btn-sm mt-2 delete-product" data-product-id="{{this.id}}">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+    </div>
+</div>
+
+<script src="/js/realTimeProducts.js"></script>

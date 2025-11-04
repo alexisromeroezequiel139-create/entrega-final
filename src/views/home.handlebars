@@ -1,0 +1,32 @@
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Lista de Productos</h1>
+        {{#if products.length}}
+            <div class="row">
+                {{#each products}}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{this.title}}</h5>
+                                <p class="card-text">{{this.description}}</p>
+                                <p class="card-text"><strong>Código:</strong> {{this.code}}</p>
+                                <p class="card-text"><strong>Precio:</strong> ${{this.price}}</p>
+                                <p class="card-text"><strong>Stock:</strong> {{this.stock}}</p>
+                                <p class="card-text"><strong>Categoría:</strong> {{this.category}}</p>
+                                {{#if this.status}}
+                                    <span class="badge bg-success">Activo</span>
+                                {{else}}
+                                    <span class="badge bg-danger">Inactivo</span>
+                                {{/if}}
+                            </div>
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        {{else}}
+            <div class="alert alert-info">
+                No hay productos disponibles.
+            </div>
+        {{/if}}
+    </div>
+</div>
