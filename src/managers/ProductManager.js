@@ -1,38 +1,28 @@
-import fs from 'fs/promises';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import Product from '../models/Product.js';
 
 class ProductManager {
-    constructor() {
-        this.path = path.join(__dirname, '../data/product.json');
-        this.init();
-    }
-
-    async init() {
-        try {
-            await fs.access(this.path);
-        } catch {
-            await fs.writeFile(this.path, JSON.stringify([], null, 2));
-        }
-    }
-
     async getProducts() {
         try {
-            const data = await fs.readFile(this.path, 'utf-8');
-            return JSON.parse(data);
+            return await Product.find();
         } catch (error) {
             console.error('Error reading products:', error);
             return [];
         }
     }
 
+    async getProductsPaginated(options = {}) {
+        try {
+            const result = await Product.paginate({}, options);
+            return result;
+        } catch (error) {
+            console.error('Error getting paginated products:', error);
+            return { docs: [], totalDocs: 0, limit: options.limit || 10, page: options.page || 1, totalPages: 0 };
+        }
+    }
+
     async getProductById(id) {
         try {
-            const products = await this.getProducts();
-            return products.find(product => product.id === id);
+            return await Product.findById(id);
         } catch (error) {
             console.error('Error getting product by ID:', error);
             return null;
@@ -41,20 +31,16 @@ class ProductManager {
 
     async addProduct(product) {
         try {
-            const products = await this.getProducts();
-            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
-
             // Agregar campos por defecto según los requisitos
             const newProduct = {
-                id: newId,
                 status: true, // Campo requerido por defecto
                 thumbnails: [], // Campo requerido como array vacío por defecto
                 ...product
             };
 
-            products.push(newProduct);
-            await fs.writeFile(this.path, JSON.stringify(products, null, 2));
-            return newProduct;
+            const addedProduct = new Product(newProduct);
+            await addedProduct.save();
+            return addedProduct;
         } catch (error) {
             console.error('Error adding product:', error);
             return null;
@@ -63,13 +49,7 @@ class ProductManager {
 
     async updateProduct(id, updatedFields) {
         try {
-            const products = await this.getProducts();
-            const index = products.findIndex(product => product.id === id);
-            if (index === -1) return null;
-
-            products[index] = { ...products[index], ...updatedFields };
-            await fs.writeFile(this.path, JSON.stringify(products, null, 2));
-            return products[index];
+            return await Product.findByIdAndUpdate(id, updatedFields, { new: true });
         } catch (error) {
             console.error('Error updating product:', error);
             return null;
@@ -78,12 +58,8 @@ class ProductManager {
 
     async deleteProduct(id) {
         try {
-            const products = await this.getProducts();
-            const filteredProducts = products.filter(product => product.id !== id);
-            if (filteredProducts.length === products.length) return false;
-
-            await fs.writeFile(this.path, JSON.stringify(filteredProducts, null, 2));
-            return true;
+            const result = await Product.findByIdAndDelete(id);
+            return result !== null;
         } catch (error) {
             console.error('Error deleting product:', error);
             return false;

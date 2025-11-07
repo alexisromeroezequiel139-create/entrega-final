@@ -6,14 +6,37 @@ const productManager = new ProductManager();
 
 // GET /api/products
 router.get('/', async (req, res) => {
-    const { limit } = req.query;
-    const products = await productManager.getProducts();
+    const { limit = 10, page = 1, sort, query } = req.query;
 
-    if (limit) {
-        const limitedProducts = products.slice(0, parseInt(limit));
-        return res.json(limitedProducts);
+    const options = {
+        limit: parseInt(limit),
+        page: parseInt(page),
+        sort: sort ? { price: sort === 'asc' ? 1 : -1 } : undefined,
+        lean: true
+    };
+
+    if (query) {
+        options.query = { category: query };
     }
-    res.json(products);
+
+    try {
+        const result = await productManager.getProductsPaginated(options);
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        res.json({
+            status: 'success',
+            payload: result.docs,
+            totalPages: result.totalPages,
+            prevPage: result.prevPage,
+            nextPage: result.nextPage,
+            page: result.page,
+            hasPrevPage: result.hasPrevPage,
+            hasNextPage: result.hasNextPage,
+            prevLink: result.hasPrevPage ? `${baseUrl}/api/products?limit=${limit}&page=${result.prevPage}${sort ? `&sort=${sort}` : ''}${query ? `&query=${query}` : ''}` : null,
+            nextLink: result.hasNextPage ? `${baseUrl}/api/products?limit=${limit}&page=${result.nextPage}${sort ? `&sort=${sort}` : ''}${query ? `&query=${query}` : ''}` : null
+        });
+    } catch (error) {
+        res.status(500).json({ status: 'error', message: 'Error retrieving products' });
+    }
 });
 
 // GET /api/products/:pid
